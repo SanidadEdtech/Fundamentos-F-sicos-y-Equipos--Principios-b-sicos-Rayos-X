@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos Físicos y Equipos de Rayos X</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f9f8f6;
+            --table-bg: #ffffff;
+            --text-color: #0d0d0d;
+            --accent-main: #1a3a5c;
+            --accent-mid: #2e6da4;
+            --accent-gold: #c49a3c;
+            --accent-light: #d6e8f7;
+            
+            --badge-green: #e6f4ea;
+            --badge-green-text: #1e8e3e;
+            --badge-red: #fce8e6;
+            --badge-red-text: #d93025;
+            --badge-blue: #e8efaa; /* Actually changing structure as per prompt below */
+            
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'DM Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header Fixed */
+        header.main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--table-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1000;
+            height: 85px;
+        }
+
+        header.main-header svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--accent-gold);
+        }
+
+        .header-titles h1 {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--accent-main);
+            line-height: 1.2;
+        }
+
+        .header-titles p {
+            font-size: 0.85rem;
+            color: var(--accent-mid);
+            font-weight: 500;
+        }
+
+        /* Navbar Sticky */
+        nav.sticky-nav {
+            position: sticky;
+            top: 85px;
+            background-color: rgba(249, 248, 246, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 1rem 2rem;
+            z-index: 900;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            white-space: nowrap;
+            /* Hide scrollbar */
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        nav.sticky-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-pill {
+            text-decoration: none;
+            color: var(--accent-main);
+            background-color: var(--table-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(26, 58, 92, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-pill:hover, .nav-pill.active {
+            background-color: var(--accent-main);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(26, 58, 92, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 85px;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--accent-main) 0%, var(--accent-mid) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .hero h2 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Search */
+        .search-container {
+            max-width: 600px;
+            margin: -1.5rem auto 2rem;
+            position: relative;
+            z-index: 10;
+            padding: 0 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 2rem;
+            border: 2px solid white;
+            background: var(--table-bg);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-mid);
+        }
+
+        .search-stats {
+            position: absolute;
+            right: 3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.85rem;
+            color: var(--accent-mid);
+            font-weight: 500;
+        }
+
+        /* Callout */
+        .callout {
+            max-width: 800px;
+            margin: 2rem auto;
+            background-color: var(--accent-light);
+            border-left: 4px solid var(--accent-mid);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            font-weight: 500;
+            color: var(--accent-main);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .callout span {
+            font-size: 1.2rem;
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            opacity: 0; /* For animation */
+            transform: translateY(20px);
+            animation: fadeUp 0.6s forwards;
+        }
+        
+        section:nth-child(1) { animation-delay: 0.05s; }
+        section:nth-child(2) { animation-delay: 0.12s; }
+        section:nth-child(3) { animation-delay: 0.19s; }
+        section:nth-child(4) { animation-delay: 0.26s; }
+        section:nth-child(5) { animation-delay: 0.33s; }
+        section:nth-child(6) { animation-delay: 0.40s; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h3 {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--accent-main);
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-gold);
+            display: inline-block;
+            padding-bottom: 0.25rem;
+        }
+
+        .section-header p {
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            background: var(--table-bg);
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--accent-main);
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        tr.expandable {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        tr.expandable:hover {
+            background-color: var(--accent-light);
+        }
+
+        td {
+            color: #333;
+        }
+
+        td:first-child {
+            font-weight: 600;
+            color: var(--accent-main);
+        }
+
+        mark {
+            background-color: #ffd54f;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* Extra Details Row */
+        .detail-row {
+            display: none;
+        }
+        
+        .detail-row.open {
+            display: table-row;
+        }
+
+        .detail-content {
+            padding: 1rem 1.5rem;
+            background-color: #fcfdfe;
+            border-left: 3px solid var(--accent-mid);
+            font-size: 0.9rem;
+            color: #555;
+            font-family: var(--font-mono);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            vertical-align: middle;
+            margin-left: 0.5rem;
+        }
+
+        .badge-green { background: #e6f4ea; color: #1e8e3e; }
+        .badge-red { background: #fce8e6; color: #d93025; }
+        .badge-blue { background: #e8f0fe; color: #1a73e8; }
+        .badge-gold { background: #fef0d8; color: #b07c22; }
+
+        /* Tooltips */
+        .has-tooltip {
+            border-bottom: 1px dashed var(--accent-main);
+            cursor: help;
+            position: relative;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: max-content;
+            max-width: 200px;
+            background-color: var(--text-color);
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--text-color) transparent transparent transparent;
+        }
+
+        .has-tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Energy Bars */
+        .energy-bar-container {
+            width: 100%;
+            background-color: #eee;
+            border-radius: 4px;
+            height: 12px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .energy-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-mid), var(--accent-main));
+            transition: width 0.8s ease-out;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d0d0d;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: #8ab4f8; /* Light blue constraint */
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero {
+                padding: 3rem 1rem;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .search-container {
+                padding: 0 1rem;
+            }
+            header.main-header {
+                padding: 0.5rem 1rem;
+            }
+            nav.sticky-nav {
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        <div class="header-titles">
+            <h1>Fundamentos Físicos</h1>
+            <p>Y Equipos de Rayos X</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky-nav" id="mainNav">
+        <a href="#sec01" class="nav-pill" data-target="sec01">01. Propiedades</a>
+        <a href="#sec02" class="nav-pill" data-target="sec02">02. Clasificación</a>
+        <a href="#sec03" class="nav-pill" data-target="sec03">03. El Tubo</a>
+        <a href="#sec04" class="nav-pill" data-target="sec04">04. Parámetros</a>
+        <a href="#sec05" class="nav-pill" data-target="sec05">05. Interacción</a>
+        <a href="#sec06" class="nav-pill" data-target="sec06">06. Receptores</a>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h2>Recurso didáctico sobre rayos X.</h2>
+        <p>Módulo de Fundamentos Físicos y Equipos</p>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar términos como cátodo, mAs, Compton...">
+        <div class="search-stats" id="searchStats">0 coincidencias</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Callout -->
+        <div class="callout">
+            <span>⚡</span> <strong>Eficiencia del tubo:</strong> Solo el 1% se convierte en rayos X. El 99% restante se disipa como calor.
+        </div>
+
+        <!-- Section 01 -->
+        <section id="sec01" class="searchable-section">
+            <div class="section-header">
+                <h3>⚛️ Naturaleza y Propiedades</h3>
+                <p>Los rayos X son radiación electromagnética ionizante con capacidad de atravesar la materia.</p>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Propiedad</th>
+                            <th>Descripción Física</th>
+                            <th>Aplicación / Efecto Clínico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="expandable">
+                            <td>Penetración</td>
+                            <td>Capacidad de atravesar la materia según energía y densidad del material</td>
+                            <td>Base de formación de imágenes; el hueso atenúa más que el tejido blando</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: A mayor energía (kV) y menor densidad o número atómico, mayor grado de penetración.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Luminiscencia</td>
+                            <td>Capacidad de hacer emitir luz a ciertas sustancias</td>
+                            <td>Fundamental para la fluoroscopia (imágenes en tiempo real) y chasis con pantallas de refuerzo</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Materiales como tierras raras o tungstato de calcio emiten fotones de luz visible al recibir rayos X.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Impresión Fotográfica</td>
+                            <td>Capacidad de impresionar películas con emulsión de haluro de plata</td>
+                            <td>Base de la radiografía analógica tradicional</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: El haz produce una imagen latente que requiere de revelado químico para hacerse visible.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Ionización</td>
+                            <td>Capacidad de arrancar electrones de átomos, creando pares iónicos</td>
+                            <td>Permite detección mediante contadores Geiger y dosímetros; también causa del daño biológico</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Este efecto es el responsable de los efectos estocásticos y deterministas de la radiación en tejidos.</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 02 -->
+        <section id="sec02" class="searchable-section">
+            <div class="section-header">
+                <h3>⚡ Clasificación Energética</h3>
+                <p>Se clasifican según su longitud de onda (λ) y energía (E).</p>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Características Físicas</th>
+                            <th>Aplicaciones Principales</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="expandable">
+                            <td>Blandos (Soft) <span class="badge badge-blue">Soft</span></td>
+                            <td>Mayor λ, menor energía, bajo poder de penetración <br>
+                                <div class="energy-bar-container"><div class="energy-bar" data-width="20%"></div></div>
+                            </td>
+                            <td>Mamografía (20-30 kV), dental e imagen de extremidades</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Se absorben rápidamente en los tejidos, proporcionan un alto contraste pero concentran gran dosis en la zona expuesta.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Duros (Hard) <span class="badge badge-gold">Hard</span></td>
+                            <td>Menor λ, mayor energía, alto poder de penetración <br>
+                                <div class="energy-bar-container"><div class="energy-bar" data-width="85%"></div></div>
+                            </td>
+                            <td>Radiología general (70-120 kV), TAC y Radioterapia (MeV)</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Atraviesan grandes espesores, disminuyendo el contraste global (por menor absorción fotoeléctrica) y generando menor exposición a piel, pero más radiación dispersa.</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 03 -->
+        <section id="sec03" class="searchable-section">
+            <div class="section-header">
+                <h3>🏭 Anatomía del Tubo</h3>
+                <p>El tubo es un sistema de generación donde los electrones chocan contra un blanco metálico.</p>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Función Específica</th>
+                            <th>Material / Parámetro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="expandable">
+                            <td>Carcasa</td>
+                            <td>Protección contra radiación de fuga y aislamiento eléctrico</td>
+                            <td>Forrada de plomo; contiene aceite para refrigeración</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Mantiene la radiación de fuga en niveles normativos (< 1mGy/h a 1 metro).</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Ampolla</td>
+                            <td>Tubo al vacío para desplazamiento de electrones</td>
+                            <td>Vaso de cristal Pyrex o metal; el vacío evita colisiones con gas</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Si existiera gas, los electrones chocarían y perderían velocidad limitando el poder cinético al impacto.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Cátodo (Polo –)</td>
+                            <td>Generación y focalización del haz de electrones</td>
+                            <td>Filamento de tungsteno (efecto termoiónico)</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: El Tungsteno (W) se usa por su elevado punto de fusión que previene la degradación prematura del propio filamento.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Ánodo (Polo +)</td>
+                            <td>Blanco donde los electrones crean rayos X por Bremsstrahlung</td>
+                            <td>Fijo (dental) o rotatorio (3.000–12.000 rpm) de Tungsteno/Renio</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: La rotación aumenta la superficie de disipación de calor frente a los impactos sostenidos.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Zócalo (Copa)</td>
+                            <td>Copa negativa que concentra los electrones hacia el foco</td>
+                            <td>Determina el tamaño del foco y la resolución espacial</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Usualmente construida de Molibdeno o Níquel y dotada de un fuerte potencial negativo.</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 04 -->
+        <section id="sec04" class="searchable-section">
+            <div class="section-header">
+                <h3>🎛️ Parámetros de Control</h3>
+                <p>Eficiencia muy baja: 99% calor, solo 1% rayos X.</p>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Definición / Función</th>
+                            <th>Efecto en Imagen y Dosis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="expandable">
+                            <td><span class="has-tooltip">Kilovoltaje (kV)<span class="tooltip-text">Diferencia de potencial aplicada al tubo durante el disparo</span></span></td>
+                            <td>Diferencia de potencial 25–150 kV entre polos</td>
+                            <td>Controla energía/calidad; afecta contraste y penetración</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Aumentar el kV reduce el contraste porque hay más dispersión y menos diferencias de absorción (predominio Compton sobre Fotoeléctrico).</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td><span class="has-tooltip">Miliamperaje (mA)<span class="tooltip-text">Intensidad de corriente que calienta el filamento</span></span></td>
+                            <td>Corriente que calienta el filamento</td>
+                            <td>Controla cantidad/intensidad; afecta densidad óptica</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Controla linealmente el número de rayos X producidos sin alterar su poder de penetración.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td><span class="has-tooltip">mAs<span class="tooltip-text">Producto del puenteado de tiempo por el amperaje</span></span></td>
+                            <td>Producto de mA × tiempo de exposición (s)</td>
+                            <td>Determina número total de fotones y dosis al paciente</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Es el parámetro principal que rige el ennegrecimiento general o "densidad" global de la radiografía.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Filtración</td>
+                            <td>Láminas de Al o Cu que eliminan fotones de baja energía</td>
+                            <td>"Endurece" el haz; reduce dosis superficial al paciente</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Compensa la dosis al filtrar rayos que de otro modo quedarían atrapados en la piel y nunca llegarían a producir imagen.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td><span class="has-tooltip">Capa Hemirreductora (CHR)<span class="tooltip-text">Valor medible para determinar la calidad del haz (HVL)</span></span></td>
+                            <td>Espesor que reduce el haz al 50% de intensidad</td>
+                            <td>Define la calidad/penetración real del haz</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Usada comúnmente en controles de calidad periódicos del equipo radiológico.</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 05 -->
+        <section id="sec05" class="searchable-section">
+            <div class="section-header">
+                <h3>💥 Interacción con la Materia</h3>
+                <p>La interacción principal depende de la energía del fotón incidente.</p>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo de Interacción</th>
+                            <th>Mecanismo Físico</th>
+                            <th>Importancia en Diagnóstico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="expandable">
+                            <td>Efecto Fotoeléctrico <span class="badge badge-green">Fotoeléctrico</span></td>
+                            <td>Colisión frontal; fotón cede toda su energía (proporcional al Z³/E³)</td>
+                            <td>Principal a <100 keV; genera el contraste biológico</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: El fotón es totalmente absorbido por regiones anatómicas densas (ej. hueso blanco), creando de hecho la imagen útil por sombra.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Efecto Compton <span class="badge badge-red">Compton</span></td>
+                            <td>Colisión con electrones externos; fotón cambia de dirección perdiendo algo de energía</td>
+                            <td>Principal fuente de radiación dispersa; reduce contraste</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Provoca el ruido o velo en la imagen radiográfica y es el mayor riesgo radiológico laboral para el operador, la sala y personal cercano.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Formación de Pares</td>
+                            <td>Interacción nuclear; crea electrón y positrón de aniquilación</td>
+                            <td>Solo a >1,022 MeV; no relevante en diagnóstico radiográfico clásico</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Relevante fundamentalmente en tratamiento donde un fotón muy masivo interactúa pasando muy cerca del campo nuclear fuerte.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Efecto Talón (Heel Effect)</td>
+                            <td>Atenuación asimétrica por viaje dentro del bloque metálico debido al impacto angulado</td>
+                            <td>Haz más intenso en lado del cátodo (zona más densa a radiografiar)</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Se aprovecha clínicamente colocando las estructuras anatómicas más gruesas (ej. base del abdomen, parte proximal de miembros) orientadas hacia el lado del receso catódico.</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 06 -->
+        <section id="sec06" class="searchable-section">
+            <div class="section-header">
+                <h3>🖼️ Mejora de Imagen</h3>
+                <p>Componentes para minimizar dosis y maximizar calidad diagnóstica.</p>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Elemento</th>
+                            <th>Función / Tipos</th>
+                            <th>Concepto Clave</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="expandable">
+                            <td>Restrictores del Haz</td>
+                            <td>Diafragmas, conos y colimadores variables de Pb</td>
+                            <td>Regulan tamaño del campo; reducen dispersa y disminuyen la dosis integral media.</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Irradiar menos volumen de tejido directamente, reduce la radiación Compton secundaria producida dentro del cuerpo del paciente.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Rejillas Antidifusoras</td>
+                            <td>Paralelas, cruzadas o focalizadas (Bucky) compuestas de láminas radiopacas de pb alternadas con material radiotransparente</td>
+                            <td>Absorben fotones dispersos antes de que alcancen el film o receptor para la mejora nítida del contraste final.</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Si bien limpian la imagen de 'neblina Compton', requerirán elevar los mAs (dosis) para compensar los fotones útiles interceptados.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Receptores Analógicos</td>
+                            <td>Chasis con película y pantallas químicas de refuerzo</td>
+                            <td>Requieren riguroso procesado químico (revelado/fijado) y manejan curvas sensitométricas fijas en cuartos oscuros.</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Método en fase descendente. Requería un control térmico de líquidos estricto.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Receptores Digitales</td>
+                            <td>CR (fósforo fotoestimulable IP) y DR (panel plano TFT/CsI o a-Se indirecto/directo)</td>
+                            <td>Amplio rango dinámico admitiendo procesado por ventana/nivel, almacenamiento de metadatos en sistema seguro PACS y posibilidad empírica de menor dosis</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Facilita redes médicas integradas o teletrabajo DICOM.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Consola de Mandos + CAE</td>
+                            <td>Interfaz del operador con Control Automático de Exposición</td>
+                            <td>El sistema de cámaras de ionización CAE corta la radiación ajustando mAs automáticamente según la opacidad del paciente, impidiendo repetir placas.</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: Estandariza la densidad de las placas a lo largo de un departamento, asumiendo un posicionamiento central siempre correcto de la región objetivo anatómica.</div></td>
+                        </tr>
+                        <tr class="expandable">
+                            <td>Mesas Radiográficas</td>
+                            <td>Fijas, de tablero flotante basculantes (por ej para Telemando) o móviles especializadas</td>
+                            <td>Fabricadas en materiales mecánicamente recios (Carbono) pero radiotransparentes de bajo peso atómico o Z</td>
+                        </tr>
+                        <tr class="detail-row">
+                            <td colspan="3"><div class="detail-content">Ampliación: El uso de fibra de carbono reduce de un modo eficiente el debilitamiento del Haz Primario si la incidencia obliga a cruzar la cuna previamente.</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Creado por V. López · <a href="https://sanidadedtech.es/" target="_blank">@sanidadedtech</a></p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Expandable Rows
+            const expandableRows = document.querySelectorAll('.expandable');
+            expandableRows.forEach(row => {
+                row.addEventListener('click', () => {
+                    const nextRow = row.nextElementSibling;
+                    if(nextRow && nextRow.classList.contains('detail-row')) {
+                        nextRow.classList.toggle('open');
+                        // Optional: rotate an icon or change bg of current row to indicate open state
+                    }
+                });
+            });
+
+            // 2. Intersection Observer for Energy Bars & Navigation Pills
+            const sections = document.querySelectorAll('section');
+            const navPills = document.querySelectorAll('.nav-pill');
+            const energyBars = document.querySelectorAll('.energy-bar');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50% 0px -50% 0px', // Trigger when section is in middle of viewport
+                threshold: 0
+            };
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Handle Navigation active state
+                        const id = entry.target.getAttribute('id');
+                        navPills.forEach(pill => {
+                            pill.classList.remove('active');
+                            if (pill.getAttribute('data-target') === id) {
+                                pill.classList.add('active');
+                            }
+                        });
+
+                        // Handle Energy Bars animation for Section 02
+                        if (id === 'sec02') {
+                            energyBars.forEach(bar => {
+                                const width = bar.getAttribute('data-width');
+                                bar.style.width = width;
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(sec => sectionObserver.observe(sec));
+
+            // Setup smooth scrolling for nav links
+            navPills.forEach(pill => {
+                pill.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = pill.getAttribute('href');
+                    const targetEl = document.querySelector(targetId);
+                    if(targetEl) {
+                        const headerOffset = 100; // Account for fixed header + sticky nav height roughly
+                        const elementPosition = targetEl.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // 3. Real-time Search functionality with <mark> highlighting
+            const searchInput = document.getElementById('searchInput');
+            const searchStats = document.getElementById('searchStats');
+            const searchableElements = document.querySelectorAll('table tbody tr'); // Search within table rows
+            
+            // Store original HTML of cells to restore them before new search
+            const originalContent = new Map();
+            document.querySelectorAll('td').forEach((td, index) => {
+                td.setAttribute('data-cell-id', `cell-${index}`);
+                originalContent.set(`cell-${index}`, td.innerHTML);
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.trim().toLowerCase();
+                let matchCount = 0;
+
+                // Reset all cells to original before parsing
+                document.querySelectorAll('td').forEach(td => {
+                    const id = td.getAttribute('data-cell-id');
+                    td.innerHTML = originalContent.get(id);
+                });
+
+                if (searchTerm === '') {
+                    searchStats.textContent = `0 coincidencias`;
+                    // Ensure all expandables are in default view if empty search
+                    document.querySelectorAll('tbody tr').forEach(tr => {
+                        tr.style.display = '';
+                    });
+                    document.querySelectorAll('.detail-row').forEach(row => {
+                        row.classList.remove('open');
+                    });
+                    return;
+                }
+
+                const regex = new RegExp(`(${escapeRegex(searchTerm)})`, 'gi');
+
+                document.querySelectorAll('.expandable').forEach(row => {
+                    const detailRow = row.nextElementSibling;
+                    const cells = row.querySelectorAll('td');
+                    const detailCells = detailRow && detailRow.classList.contains('detail-row') ? detailRow.querySelectorAll('.detail-content') : [];
+                    
+                    let rowMatches = false;
+
+                    // Check main row
+                    cells.forEach(td => {
+                        const originalHtml = td.innerHTML;
+                        const textOnly = td.textContent;
+                        if (textOnly.toLowerCase().includes(searchTerm)) {
+                            rowMatches = true;
+                            matchCount++;
+                            // Simple text node highlighting preserving child HTML
+                            highlightNode(td, regex);
+                        }
+                    });
+
+                    // Check detail row
+                    let detailMatches = false;
+                    detailCells.forEach(contentDiv => {
+                        const textOnly = contentDiv.textContent;
+                        if (textOnly.toLowerCase().includes(searchTerm)) {
+                            detailMatches = true;
+                            rowMatches = true; // Mark parent row as matching
+                            matchCount++;
+                            highlightNode(contentDiv, regex);
+                        }
+                    });
+
+                    if (rowMatches) {
+                        row.style.display = '';
+                        // Auto-expand detail row if match is inside it
+                        if (detailMatches && detailRow) {
+                            detailRow.classList.add('open');
+                        }
+                    } else {
+                        row.style.display = 'none';
+                        if (detailRow) detailRow.classList.remove('open');
+                    }
+                });
+
+                searchStats.textContent = `${matchCount} coincidencia${matchCount !== 1 ? 's' : ''}`;
+            });
+
+            // Helper to escape regex special chars
+            function escapeRegex(string) {
+                return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            // Function to safely highlight text nodes without breaking HTML tags
+            function highlightNode(node, regex) {
+                const treeWalker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null, false);
+                const textNodes = [];
+                let textNode;
+                while (textNode = treeWalker.nextNode()) {
+                    textNodes.push(textNode);
+                }
+
+                textNodes.forEach(textNode => {
+                    if (textNode.nodeValue.match(regex)) {
+                        const span = document.createElement('span');
+                        span.innerHTML = textNode.nodeValue.replace(regex, '<mark>$1</mark>');
+                        while(span.firstChild) {
+                            textNode.parentNode.insertBefore(span.firstChild, textNode);
+                        }
+                        textNode.parentNode.removeChild(textNode);
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
